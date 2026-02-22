@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Day I First Saw You 🤍</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{min-height:100vh;background:#E6CFF3;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8C52FF}
+.page{display:none;width:100%;height:100vh;padding:30px;text-align:center}
+.active{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fadeIn 1.2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.bubu {
+  width: 180px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.story{
+    max-height: none;
+    overflow-y:auto;
+    opacity:1;
+}
+.floating-hearts {
+  position: fixed;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  opacity: 0.6;
+  animation: floatUp 6s infinite ease-in-out;
+}
+
+@keyframes floatUp {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: translate(-50%, -120px); opacity: 0; }
+}
+h1 {
+  text-shadow: 0 0 12px rgba(255,255,255,0.4);
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 8px rgba(255,255,255,0.3); }
+  50% { text-shadow: 0 0 16px +rgba(255,255,255,0.6); }
+  100% { text-shadow: 0 0 8px rgba(255,255,255,0.3); }
+}
+.story p {
+  animation: heartbeat 4s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.01); }
+  100% { transform: scale(1); }
+} 
+.next-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: scale(1.05);
+}
+@keyframes floatRandom {
+  0% {transform: translateY(0) translateX(0);}
+  100% {transform: translateY(-150px) translateX(50px);}
+}
+.floating-heart {
+  position: absolute;
+  font-size: 18px;
+  animation: floatRandom 5s infinite;
+  opacity: 0.6;
+}
+h1 {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255,182,193,0.5), 0 0 25px rgba(255,182,193,0.3);
+}
+h1{font-size:2.4rem;margin-bottom:15px}
+p{font-size:1.1rem;margin-bottom:20px;max-width:700px;line-height:1.6}
+button{padding:12px 34px;border:none;border-radius:30px;background:#8C52FF;color:#fff;font-size:1rem;cursor:pointer;margin:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+button:hover{transform:scale(1.08)}
+
+/* opening */
+.characters{font-size:90px;animation:dance 2s infinite}
+@keyframes dance{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* lights */
+.star{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 5s infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* gifts */
+.floating span {
+  position: absolute;
+  font-size: 22px;
+  animation: float 8s infinite ease-in-out;
+  opacity: 0.6;
+}
+
+.floating span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.floating span:nth-child(2) { left: 30%; animation-delay: 2s; }
+.floating span:nth-child(3) { left: 60%; animation-delay: 4s; }
+.floating span:nth-child(4) { left: 80%; animation-delay: 6s; }
+
+@keyframes float {
+  0% { top: 100%; transform: scale(1); }
+  100% { top: -10%; transform: scale(1.3); }
+}
+.cards{display:flex;gap:35px;flex-wrap:wrap;justify-content:center}
+.card{width:200px;padding:30px;border-radius:28px;background:rgba(214, 23, 49, 0.12);backdrop-filter:blur(10px);cursor:pointer;transition:.4s;position:relative}
+.card:hover{transform:scale(1.1)}
+.panda{position:absolute;bottom:-18px;right:-12px;font-size:34px}
+h1 {
+  font-size: 42px;
+  letter-spacing: 2px;
+  text-shadow: 
+    0 0 10px rgba(10, 0, 0, 0.8),
+    0 0 20px rgba(17, 3, 5, 0.6);
+}
+body {
+  background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #c9d6ff, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.token-card:hover {
+  animation: beat 0.6s;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.card{
+  cursor:pointer;
+  transition: 0.3s ease;
+}
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+.page{
+  transition:opacity 0.6s ease;
+}
+/* quiz */
+.quiz button{display:block;width:280px;margin:10px auto}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* GIF slide animations */
+.gif-left, .gif-right {
+  position: fixed;
+  width: 160px;
+  opacity: 0;
+  transition: 0.6s ease;
+  z-index: 999;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-8px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.4s;
+}
+#hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: fly 1s ease forwards;
+}
+
+@keyframes fly {
+  to {
+    transform: translateY(-150px) scale(1.5);
+    opacity: 0;
+  }
+}
+.gif-left {
+  left: -200px;
+  bottom: 50px;
+}
+
+.gif-right {
+  right: -200px;
+  bottom: 50px;
+}
+
+/* ACTIVE STATES */
+.show-left {
+  left: 20px;
+  opacity: 1;
+}
+
+.show-right {
+  right: 20px;
+  opacity: 1;
+}
+.flip-card {
+  width: 260px;
+  height: 48px;
+  margin: 10px 0;
+  perspective: 1000px;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  font-size: 16px;
+}
+
+.flip-front {
+  background: #b7b3f2;
+  color: white;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  font-weight: bold;
+}
+
+.flip-back.right {
+  background: #d6f5e3;
+  color: #2e7d32;
+}
+
+.flip-back.wrong {
+  background: #ffd6dc;
+  color: #c62828;
+}
+#p4{
+  min-height:100hv;
+  overflow-y:auto;
+  padding:20px;
+}
+html{
+  scroll-behaviour:smooth;
+}
+body{
+  margin: 0;
+  overflow-x: hidden;
+}
+/*letter*/
+.letter{
+  max-width:600px;
+  margin:auto;
+  text-align:left;
+  font-size:18px;
+  line-height:1.8;
+  color:#444;
+}
+.letter h1{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* photos */
+.photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: 0.3s ease;
+}
+.photos {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.photo {
+  width: 200px;
+  height: 250px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.photo img:hover {
+  transform: scale(1.05);
+}
+@keyframes popPhoto{to{opacity:1;transform:scale(1)}}
+/* Conclusion animations */
+#conclusionText {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.page.active #conclusionText {
+  opacity: 1;
+}
+</style>
+</head>
+<body>
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div class="characters"></div>
+  <h1>The Day I First laid eyes on you, my World quietly changed...!!</h1>
+  <p>The Spark that Started it All🤍</p>
+  <button onclick="go(2)">Come Closer💜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <audio autoplay loop>
+  <source src="soft_love_music.mp3" type="audio/mpeg">
+</audio>
+    <div class="story">
+        <div class="floating-hearts">💗 💕 🤍</div>
+  <h1>The Day I Still Remember! 🌙</h1>
+  <p><img src="bubbu.gif" width="180"></p>
+🥺💜</p>
+  <button onclick="go(3)">Wrapped with LOVE</button>
+</div>
+</div>
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h1>Three Little Treasures 🎁</h1>
+  <p><img src="duddu.gif" width="180"></p>
+  
+  <div class="cards">
+    <div class="card" onclick="go(4)">🎀 Token 1 <br/>A Little Thought of Yours<div class="panda"></div></div>
+    <div class="card" onclick="go(5)">💌 Token 2 <br/>Words From My Heart<div class="panda"></div></div>
+    <div class="card" onclick="go(8)">📸 Token 3 <br/>Snapshots!<div class="panda"></div></div>
+  </div>
+</div>
+<div class="floating">
+  <span>💗</span>
+  <span>💗</span>
+  <span>💗</span>
+  <span>💗</span>
+</div>
+<!-- QUIZ 1 -->
+ 
+<div class="page quiz" id="p4">
+  <!-- GIF OVERLAYS -->
+<img id="sadGif" src="sad.gif" class="gif-left">
+<img id="happyGif" src="happy.gif" class="gif-right">
+<div id="hearts"></div>
+  <h1> Challenge 🤍</h1>
+  <p>What was the first message I sent You?</p>
+<div class="quiz-options">
+  <div class="flip-card" onclick="flipWrong(this)">
+  <div class="flip-inner">
+    <div class="flip-front">Hello!</div>
+    <div class="flip-back wrong">Wrong 💔</div>
+  </div>
+</div>
+
+<div class="flip-card" onclick="flipWrong(this)">
+  <div class="flip-inner">
+    <div class="flip-front">Are you there?</div>
+    <div class="flip-back wrong">Wrong 💔</div>
+  </div>
+</div>
+
+<div class="flip-card" onclick="flipRight(this)">
+  <div class="flip-inner">
+    <div class="flip-front">Knock Knock!</div>
+    <div class="flip-back right">Right 🤍</div>
+  </div>
+</div>
+</div>
+
+  <h1> Challenge 2🤍</h1>
+  <p>Where was our first day out?</p>
+<div class="quiz-options">
+ <div class="flip-card" onclick="flipWrong(this)">
+  <div class="flip-inner">
+    <div class="flip-front">murugar kovil?</div>
+    <div class="flip-back wrong">Wrong 💔</div>
+  </div>
+</div>
+
+<div class="flip-card" onclick="flipRight(this)">
+  <div class="flip-inner">
+    <div class="flip-front">tea boii</div>
+    <div class="flip-back right">Right 🤍</div>
+  </div>
+</div>
+
+<div class="flip-card" onclick="flipWrong(this)">
+  <div class="flip-inner">
+    <div class="flip-front">Park</div>
+    <div class="flip-back wrong">Wrong 💔</div>
+  </div>
+</div>
+</div>
+<button onclick="go(3)">Run Back to me🤍</button>
+</div><!--END OF p4-->
+
+
+ <!-- PAGE 5 - LETTER -->
+ <div class="page" id="p5">
+  <h1>For You</h1>
+  <p id="typed"></p>
+<button class="next-btn"
+onclick="goToTokens()">Just something spl..!</button>
+</div>
+
+<!-- PHOTOS -->
+ <!-- PHOTOS -->
+<div class="page" id="p8">
+  <h1>Pieces of Our story! 📸</h1>
+
+
+  <div class="photos">
+    <div class="photo">
+      <img src="img1.jpeg" alt="memory1">
+    </div>
+
+    <div class="photo">
+      <img src="img2.jpeg" alt="memory2">
+    </div>
+
+    <div class="photo">
+      <img src="img3.jpeg" alt="memory3">
+    </div>
+  </div>
+  <button onclick="go(9)">kadasiyaaaa</button>
+</div>
+<!-- PAGE 9 – Conclusion -->
+<div class="page" id="p9">
+  <div class="story">
+    <h1>All I Want to Say… 💖</h1>
+    <p id="conclusionText">
+      Dubukky kutyyyyyyyy 🥰💜 <br><br> ne enaku matu dhan seriyaaaa ne inaiku maathiri enaikum enaku romba special <br><br> and this buskku kutty will always love you<br>
+      with love your Better Half💖
+    </p>
+    <button onclick="go(1)">Once more? 💌</button>
+  </div>
+</div>
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<script>function flipWrong(card) {
+  resetFlips();
+  card.classList.add("flipped");
+
+  const sad = document.getElementById("sadGif");
+  sad.classList.add("show-left");
+
+  setTimeout(() => sad.classList.remove("show-left"), 2000);
+}
+
+function flipRight(card) {
+  resetFlips();
+  card.classList.add("flipped");
+
+  const happy = document.getElementById("happyGif");
+  happy.classList.add("show-right");
+
+  setTimeout(() => happy.classList.remove("show-right"), 2000);
+}
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');if(n===5)typeLetter()}
+function wrong(){alert('Try again 🤍')}
+function correct(){alert('Exactly 🤍');go(3)}
+
+const text = `Hey Vigneshhhhh ❤️...!
+
+Enna da letter lam nu paakuriyaaa…  
+This day, one year back, en life laye most special 🤍  
+Because the day I first saw you still lives in my mind like a beautiful memory.
+
+Honestly, first time unna paatha appo, I never thought I would fall this much for you.  
+Naan unna velayata paathen… romba casual ah.  
+But I didn’t know one second could change everything.
+
+Antha day… blue white checked shirt la ninna moment…  
+Adhu vara love at first sight ah naan nambala.  
+But anaiku unna paatha odane… I believed it.  
+Something inside me just paused and fell silently.
+
+Nee onnum pannala… nee onnum sollala…  
+But something about you touched my heart deeply.  
+From that moment… I just wanted to see you again and again 💕
+
+Appo adhu love ah nu theriyala… but one thing mattum clear —  
+I JUST WANNA SEE YOU 🤍  
+Unna paakanum… paathute irukanum… avlodhan.
+
+Slow ah nee en thoughts la, smiles la, small happy moments la vandhuta.  
+Un presence silent ah irundhalum… impact romba deep ah irundhuchu.
+
+If someone asks when it started…  
+I’ll always go back to that blue-white checked shirt moment.  
+Because that’s when my heart quietly chose you.
+
+And even now… one thing sure —  
+Seeing you was never a mistake.  
+Falling for you was never a mistake.  
+It’s the most beautiful accident my heart ever had 💖
+
+Naan periya promises kudukka maaten…  
+But un mela iruka feelings epome maarathu 🥺  
+Nee enaku kedacha varam da 💜
+
+With love,  
+From that blue-white checked shirt moment girl…  
+Still falling for you a little more every single day 💖🥺💜`;
+let i=0;function typeLetter(){if(i<text.length){document.getElementById('typed').innerHTML+=text.charAt(i);i++;setTimeout(typeLetter,45)}}
+
+for(let i=0;i<50;i++){let s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*5+'s';document.body.appendChild(s)}
+function goToTokens(){
+  go(3);
+
+}
+</script>
+
+
+<script>
+  const lines = document.querySelectorAll('.story p');
+  let delay = 0;
+
+  lines.forEach(line => {
+    setTimeout(() => {
+      line.style.transition = 'opacity 1.2s ease';
+      line.style.opacity = 1;
+    }, delay);
+    delay += 900; // line-by-line timing
+  });
+</script>
+<script>
+  function resetFlips() {
+  document.querySelectorAll(".flip-card")
+    .forEach(c => c.classList.remove("flipped"));
+}
+function shakeScreen() {
+  document.body.classList.add("shake");  // add shake
+  setTimeout(() => document.body.classList.remove("shake"), 400); // remove after animation
+}
+function flipWrong(card) {
+  resetFlips();
+  card.classList.add("flipped");
+  shakeScreen();
+
+  const sad = document.getElementById("sadGif");
+  sad.classList.add("show-left");
+  setTimeout(() => sad.classList.remove("show-left"), 2000);
+}
+
+
+function showHearts() {
+  const container = document.getElementById("hearts");
+
+  for (let i = 0; i < 12; i++) {   // 12 hearts per click
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight - 100 + "px";
+
+    container.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000); // remove after animation
+  }
+}
+function flipRight(card) {
+  resetFlips();
+  card.classList.add("flipped");
+  showHearts();
+
+  const happy = document.getElementById("happyGif");
+  happy.classList.add("show-right");
+  setTimeout(() => happy.classList.remove("show-right"), 2000);
+}
+function showConclusionHearts() {
+  const container = document.getElementById("hearts");
+  for (let i = 0; i < 12; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight - 100 + "px";
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), 1500);
+  }
+}
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+
+  if(n===5) typeLetter(); // your letter page
+  if(n===9) showConclusionHearts(); // new conclusion hearts
+}
+</script>
+
+</body>
+</html>
